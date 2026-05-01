@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>SystemRC - Gestão de Reciclagem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --primary: #25a244;
+      --secondary: #198754;
+      --text: #18362d;
+      --light: #f1fef2;
+      --shadow: 0 6px 32px #00782b0f;
+      --radius: 16px;
+    }
+    body {
+      background: linear-gradient(135deg, #e9ffe0 0%, #c6f5da 100%);
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 22px 5vw 18px 5vw;
+      box-shadow: var(--shadow);
+    }
+    .logo {
+      width: 44px; height: 44px; margin-right: 16px;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #19875415;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 {
+      font-size: 2.1em;
+      font-weight: 700;
+      margin: 0 22px 0 0;
+      letter-spacing: 1px;
+    }
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1em;
+      border-bottom: 2.5px solid transparent;
+      transition: border .15s;
+      padding-bottom: 2px;
+    }
+    nav a:hover, nav a:focus {
+      border-color: #fff;
+    }
+    .hero {
+      background: linear-gradient(90deg,#fffefb 60%, #e5f6e6 100%);
+      padding: 62px 3vw 40px 3vw;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 {
+      font-size: 2.2em;
+      margin-bottom: 18px;
+      color: var(--secondary);
+      text-shadow: 0 1px 0 #fff;
+    }
+    .hero p {
+      font-size: 1.15em;
+      color: #237a4f;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    .sections {
+      max-width: 1150px;
+      margin: 40px auto 0 auto;
+      padding: 0 10px;
+    }
+    .section {
+      background: var(--light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 38px 32px;
+      margin-bottom: 35px;
+      animation: fadeInUp .7s;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .section h3 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.45em;
+    }
+    .benefits-list, .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      margin: 18px 0 0 0;
+      padding-left: 0;
+      list-style-type: "✔️ ";
+    }
+    .benefits-list li, .features-list li {
+      width: calc(50% - 12px);
+      font-size: 1.05em;
+      margin-bottom: 5px;
+    }
+    .features-list {
+      gap: 10px 26px;
+      color: #126c38;
+    }
+
+
+    /* PLANOS: os cards aprimorados */
+    .plans {
+      display: flex;
+      gap: 38px;
+      justify-content: center;
+      margin: 24px 0 6px 0;
+      flex-wrap: wrap;
+    }
+    .plan-box {
+      flex: 1 1 260px;
+      max-width: 330px;
+      background: linear-gradient(120deg, #fff 70%, #dcffe7 100%);
+      border-radius: 16px;
+      box-shadow: 0 4px 32px #49f8982a;
+      border: 3px solid #a7f5c9;
+      padding: 34px 28px 28px 28px;
+      margin: 6px 4px;
+      text-align: center;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .plan-box:hover {
+      transform: scale(1.055) translateY(-5px);
+      box-shadow: 0 10px 40px #33ce6b48;
+      border-color: #27a746;
+      z-index: 1;
+    }
+    .plan-title {
+      color: var(--secondary);
+      font-size: 1.22em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .plan-price {
+      font-size: 2.3em;
+      color: #2fc049;
+      font-weight: bold;
+      margin: 16px 0 0 0;
+    }
+    .plan-period {
+      color: #555;
+      font-size: 1.06em;
+      margin-bottom: 22px;
+    }
+    .plan-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 28px;
+      background: linear-gradient(90deg, #25d366 60%, #128c7e 100%);
+      color: #fff;
+      font-size: 1.07em;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 20px #25d36644;
+      border: none;
+      cursor: pointer;
+      margin-top: auto;
+      letter-spacing: 0.5px;
+      transition: background .16s, box-shadow .13s, transform .11s;
+    }
+    .plan-btn:hover,
+    .plan-btn:focus {
+      background: linear-gradient(90deg, #1eb054, #075e54 100%);
+      box-shadow: 0 14px 26px #50ffc966;
+      transform: scale(1.05);
+    }
+
+
+    .demonstracao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .screen-box {
+      background: #fff;
+      border: 1.5px solid #d6e7d8;
+      border-radius: 9px;
+      box-shadow: 0 1px 8px #003c1d10;
+      padding: 15px 9px 15px 9px;
+      margin-bottom: 19px;
+      max-width: 370px;
+      min-width: 220px;
+      text-align: center;
+    }
+    .screen-box img {
+      width: 99.5%;
+      max-width: 350px;
+      border-radius: 8px;
+      border: 1.5px solid #d6e7d8;
+      box-shadow: 0 4px 12px #0003;
+      margin-bottom: 8px;
+    }
+    .screen-box span {
+      color: var(--secondary);
+      font-weight: 500;
+      font-size: 1em;
+      display: block;
+      margin-top: 4px;
+    }
+    .contact-section {
+      text-align: center;
+    }
+    .contact-btn {
+      background: linear-gradient(90deg,#25d366 60%, #128c7e 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 18px 46px;
+      border-radius: 34px;
+      display: inline-block;
+      font-size: 1.18em;
+      box-shadow: 0 6px 22px #62fa8a55;
+      margin: 32px 0 14px 0;
+      border: none;
+      cursor: pointer;
+      transition: background .18s, box-shadow .18s, transform .12s;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .contact-btn:hover, .contact-btn:focus {
+      background: linear-gradient(90deg,#1eb054, #075e54 100%);
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px #41ffb666;
+    }
+    .contact-section p {
+      font-size: 1.08em;
+      color: #138650;
+      margin: 7px 0;
+    }
+    footer {
+      margin: 40px 0 12px 0;
+      color: #215c34b9;
+      text-align: center;
+      font-size: 1em;
+      letter-spacing: 0.2px;
+    }
+    @media (max-width: 900px) {
+      nav { display: none;}
+      header { flex-wrap: wrap; padding: 22px 3vw 15px 3vw;}
+      .sections {max-width: 98vw; padding: 0 1vw;}
+      .plans {flex-direction: column; align-items: center;}
+      .plan-box { max-width: 99vw; }
+      .demonstracao {gap: 13px;}
+      .screen-box { min-width: 1px; max-width: 97vw;}
+    }
+    @media (max-width: 660px) {
+      .section, .hero { padding: 17px 4vw;}
+      h1 {font-size: 1.3em;}
+    }
+    @media (max-width: 500px) {
+      .screen-box img {max-width:95vw;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Logo SVG com toque ecológico -->
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="23" fill="#E8FFF0" stroke="#1eb054" stroke-width="2"/>
+        <g>
+        <path fill="#25a244" d="M36.7,13.6l-3.4-1.8c-0.7-0.3-1.6-0.1-2,0.6c-0.3,0.7-0.1,1.6,0.6,2l1.2,0.7l-5.8,10l-4.6-8.1c0.7-0.1,1.4-0.3,2.1-0.6
+          c0.8-0.4,1-1.4,0.6-2.1c-0.4-0.8-1.4-1-2.1-0.6l-5.6,2.8c-0.8,0.4-1,1.4-0.6,2.1l2.8,5.6c0.4,0.8,1.4,1,2.1,0.6
+          c0.8-0.4,1-1.4,0.6-2.1l-0.5-0.9l3.8,6.7l-5.6,9.8h-2.4c-0.8,0-1.5,0.7-1.5,1.5v5.6c0,0.8,0.7,1.5,1.5,1.5h11.2
+          c0.8,0,1.5-0.7,1.5-1.5v-5.6c0-0.8-0.7-1.5-1.5-1.5h-1.9l3.8-6.7l7.3,1.9c0.8,0.2,1.6-0.2,1.9-1c0.2-0.8-0.2-1.6-1-1.9
+          l-1.9-0.5l5.8-10l1.2,0.7c0.7,0.3,1.6,0.1,2-0.6c0.3-0.7,0.1-1.6-0.6-2z"/>
+        </g>
+      </svg>
+    </div>
+    <h1>SystemRC</h1>
+    <nav>
+      <a href="#sobre">Sistema</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#planos">Planos</a>
+      <a href="#demos">Demonstração</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>SystemRC: O sistema inteligente para gestão de reciclagem</h2>
+    <p>Transforme sua central de reciclagem ou ferro-velho com tecnologia e automação! Mais controle, mais eficiência, menos papelada.</p>
+  </div>
+  <div class="sections">
+    <section class="section" id="sobre">
+      <h3>Sobre o SystemRC</h3>
+      <ul class="features-list">
+        <li>Gestão automatizada dos materiais recicláveis</li>
+        <li>Impressão e armazenamento digital de recibos para clientes</li>
+        <li>Atalhos e navegação intuitiva para operação diária rápida</li>
+        <li>Controle de caixa e fluxo financeiro em tempo real</li>
+        <li>Registros detalhados de todas as movimentações salvos com segurança</li>
+        <li>Dashboards dinâmicos para análise do desempenho</li>
+        <li>Exportação de relatórios (PDF/Excel) em poucos cliques</li>
+        <li>Multiusuário, acesso de qualquer lugar, 100% online</li>
+      </ul>
+    </section>
+
+    <section class="section" id="beneficios">
+      <h3>Principais Benefícios</h3>
+      <ul class="benefits-list">
+        <li>Controle centralizado sobre todos os processos</li>
+        <li>Facilidade para gerar, buscar e organizar recibos</li>
+        <li>Relatórios e gráficos claros para tomada de decisão</li>
+        <li>Dashboard visual das operações em tempo real</li>
+        <li>Acesso seguro, de qualquer computador ou celular</li>
+        <li>Redução de erros e retrabalho no fechamento de caixa</li>
+        <li>Maior transparência para clientes e parceiros</li>
+        <li>Auxilia na conformidade ambiental e responsabilidade social</li>
+      </ul>
+    </section>
+
+    <section class="section" id="planos">
+      <h3>Planos</h3>
+      <div class="plans">
+        <!-- Card Mensal -->
+        <div class="plan-box">
+          <span class="plan-title">MENSAL</span>
+          <div class="plan-price">R$ 50,00</div>
+          <div class="plan-period">por mês</div>
+          <a 
+            href="https://wa.me/5521993083120?text=Gostaria%20de%20saber%20mais%20sobre%20o%20plano%20Mensal%20do%20SystemRC"
+            class="plan-btn"
+            rel="noopener"
+            target="_blank"
+            title="Conversar sobre o plano Mensal no WhatsApp">
+            Quero este plano
+          </a>
+        </div>
+        <!-- Card Anual -->
+        <div class="plan-box">
+          <span class="plan-title">ANUAL</span>
+          <div class="plan-price">R$ 200,00</div>
+          <div class="plan-period">por ano</div>
+          <a 
+            href="https://wa.me/5521993083120?text=Gostaria%20de%20saber%20mais%20sobre%20o%20plano%20Anual%20do%20SystemRC"
+            class="plan-btn"
+            rel="noopener"
+            target="_blank"
+            title="Conversar sobre o plano Anual no WhatsApp">
+            Quero este plano
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <h3>Demonstração do Sistema</h3>
+      <div class="demonstracao">
+        <div class="screen-box">
+          <img src="imagem1.png" alt="Tela principal SystemRC">
+          <span>Tela principal: gerencie entradas, vendas e cadastros de materiais e clientes com facilidade.</span>
+        </div>
+        <div class="screen-box">
+          <img src="imagem2.png" alt="Dashboard SystemRC">
+          <span>Dashboard poderoso: análise visual do desempenho da reciclagem por material, peso e volume.</span>
+        </div>
+        <div class="screen-box">
+          <img src="imagem3.png" alt="Recibos e registros SystemRC">
+          <span>Central de registros: emissão, consulta e exportação rápida de recibos e relatórios financeiros.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contato">
+      <h3>Entre em Contato</h3>
+      <a class="contact-btn"
+         href="https://wa.me/5521993083120"
+         rel="noopener"
+         target="_blank">
+        Solicitar Demonstração no WhatsApp
+      </a>
+      <p>Ou envie um e-mail para: <b>suporte@systemrc.com.br</b></p>
+    </section>
+  </div>
+  <footer>
+    &copy; 2026 SystemRC – Soluções para Reciclagem Inteligente. Todos os direitos reservados.
+  </footer>
+</body>
+</html>
